@@ -1,0 +1,68 @@
+<template>
+    <lightning-card title="Placement Drive Eligibility Board" icon-name="standard:Groups">
+        <!-- Header Actions -->
+        <div slot="actions">
+            <lightning-button
+                variant="brand"
+                label={shortlistButtonLabel}
+                icon-name="utility:check"
+                disabled={isShortlistDisabled}
+                onclick={handleShortlistSelected}>
+            </lightning-button>
+        </div>
+
+        <div class="slds-p-around_medium">
+            <!-- Active Filter Banner -->
+            <template lwc:if={hasActiveFilter}>
+                <div class="slds-box slds-box_xx-small slds-theme_shade slds-m-bottom_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                    <span class="slds-text-body_small">{activeFilterSummary}</span>
+                    <lightning-button
+                        variant="base"
+                        label="Reset Filters"
+                        onclick={handleClearFilter}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <!-- Loading State -->
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative slds-p-around_large" style="min-height: 8rem;">
+                    <lightning-spinner alternative-text="Loading eligible students..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error State -->
+            <template lwc:elseif={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">error</span>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template lwc:elseif={isEmpty}>
+                <div class="slds-illustration slds-illustration_small slds-p-around_large slds-text-align_center">
+                    <p class="slds-text-heading_small slds-m-bottom_xx-small">No Eligible Students Found</p>
+                    <p class="slds-text-body_regular slds-text-color_weak">
+                        No candidates match the placement drive criteria or active filter settings.
+                    </p>
+                </div>
+            </template>
+
+            <!-- Student Cards List -->
+            <template lwc:else>
+                <div class="slds-m-bottom_x-small slds-text-body_small slds-text-color_weak">
+                    Showing {filteredStudents.length} of {allStudents.length} eligible student(s)
+                </div>
+                <template for:each={studentRows} for:item="row">
+                    <c-student-card
+                        key={row.student.contactId}
+                        student={row.student}
+                        selected={row.isSelected}
+                        onselectstudent={handleStudentSelect}>
+                    </c-student-card>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

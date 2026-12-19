@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Drive Filter Channel</masterLabel>
+    <isExposed>true</isExposed>
+    <description>Publishes Programme and Minimum CGPA filter criteria from driveFilters to driveBoard.</description>
+    <lightningMessageFields>
+        <fieldName>programmeId</fieldName>
+        <description>Selected Programme Id or ALL</description>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <fieldName>minCgpa</fieldName>
+        <description>Minimum CGPA threshold</description>
+    </lightningMessageFields>
+</LightningMessageChannel>

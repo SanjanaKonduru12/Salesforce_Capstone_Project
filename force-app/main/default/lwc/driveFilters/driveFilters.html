@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title="Drive Candidate Filters" icon-name="utility:filterList">
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <!-- Programme Selector -->
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                    <lightning-combobox
+                        name="programme"
+                        label="Programme"
+                        value={selectedProgrammeId}
+                        options={programmeOptions}
+                        onchange={handleProgrammeChange}>
+                    </lightning-combobox>
+                </div>
+
+                <!-- Minimum CGPA Input -->
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                    <lightning-input
+                        type="number"
+                        name="minCgpa"
+                        label="Minimum CGPA"
+                        value={minCgpa}
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        placeholder="e.g. 7.5"
+                        onchange={handleCgpaChange}>
+                    </lightning-input>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-gutters_x-small">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-button
+                            variant="brand"
+                            label="Apply Filters"
+                            class="slds-stretch"
+                            onclick={handleApplyFilters}>
+                        </lightning-button>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-button
+                            variant="neutral"
+                            label="Reset"
+                            class="slds-stretch"
+                            onclick={handleResetFilters}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

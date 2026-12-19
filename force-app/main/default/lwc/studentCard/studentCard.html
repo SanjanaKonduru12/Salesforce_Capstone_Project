@@ -1,0 +1,36 @@
+<template>
+    <div class="slds-box slds-box_x-small slds-m-bottom_x-small card-container">
+        <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+            <!-- Shortlist Checkbox -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-12 slds-p-around_xx-small">
+                <lightning-input
+                    type="checkbox"
+                    label="Shortlist"
+                    variant="label-hidden"
+                    checked={isChecked}
+                    disabled={student.isShortlisted}
+                    onchange={handleCheckboxChange}>
+                </lightning-input>
+            </div>
+
+            <!-- Student Name & Programme -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12 slds-p-around_xx-small">
+                <p class="slds-text-heading_small slds-truncate" title={student.name}>{student.name}</p>
+                <p class="slds-text-body_small slds-text-color_weak">{student.programmeName}</p>
+            </div>
+
+            <!-- CGPA Badge -->
+            <div class="slds-col slds-size_6-of-12 slds-medium-size_3-of-12 slds-p-around_xx-small">
+                <span class={cgpaBadgeClass}>CGPA: {formattedCgpa}</span>
+            </div>
+
+            <!-- Active Backlogs & Shortlisted Status -->
+            <div class="slds-col slds-size_6-of-12 slds-medium-size_3-of-12 slds-p-around_xx-small slds-text-align_right">
+                <span class="slds-text-body_small slds-m-right_x-small">Backlogs: {student.activeBacklogs}</span>
+                <template lwc:if={student.isShortlisted}>
+                    <lightning-badge label="Shortlisted" class="slds-theme_success"></lightning-badge>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,33 @@
+.card-container {
+    background-color: #ffffff;
+    border-radius: 0.375rem;
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+.card-container:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.cgpa-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.badge-green {
+    background-color: #2e844a;
+    color: #ffffff;
+}
+
+.badge-amber {
+    background-color: #fe9339;
+    color: #181818;
+}
+
+.badge-grey {
+    background-color: #706e6b;
+    color: #ffffff;
+}
